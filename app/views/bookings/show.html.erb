@@ -1,0 +1,26 @@
+<div class="container">
+    <h1> Your Booking </h1>
+    
+    <div class="flights-container new"> 
+        <div class="flight-title">
+            <h1>Your Flight</h1>
+            <h2><%= @booking.flight.departure_airport.code %> <i class="fa-solid fa-plane"></i> <%= @booking.flight.arrival_airport.code %></h2>
+        </div>
+        <div class="flight-info">
+            <span><%= @booking.flight.start_datetime.strftime("%B %d, %Y") %> - <%= @booking.flight.start_datetime.strftime("%I:%M %p") %> <i class="fa-solid fa-plane-departure"></i></span>
+            <span><%= @booking.flight.duration / 60 %> hours <%= @booking.flight.duration % 60 %> minutes <i class="fa-solid fa-clock"></i></span>
+            <span>Passengers: <%= @booking.passengers.size %></span>
+        </div>
+    </div>
+       
+
+    <div class="flights-container">
+        <h2>Passengers</h2>
+        <% @booking.passengers.each do |p|%>
+            <%= p.name %><br>
+            <%= p.email %><br><br>
+        <% end %>
+    </div>
+
+    <%= link_to "New Booking", root_path , class: "submit-btn new-booking"%>
+</div>

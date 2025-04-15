@@ -1,0 +1,43 @@
+<div class="container">
+    <h1>Flight Booker</h1>
+    <div class="search-options">
+        <%= form_with url: root_path, method: :get do |form| %>
+            <%= form.label :departure_airport_id, "Departing from:" %>
+            <%= form.collection_select :departure_airport_id, @airports.order(:code), :id, :code, { prompt: "--", selected: params[:departure_airport_id] } %>
+            <%= form.label :arrival_airport_id, "Arriving at:" %>
+            <%= form.collection_select :arrival_airport_id, @airports.order(:code), :id, :code, { prompt: "--",  selected: params[:arrival_airport_id] }  %>
+            <%= form.label :passengers, "Passengers:" %>
+            <%= form.select :passengers, options_for_select((1..4).to_a, params[:passengers]), prompt: "--" %>
+            <%= form.label :departure_date, "Leave on:" %>
+            <%= form.select :departure_date, options_for_select(@available_dates.map { |d| [d.strftime("%B %d, %Y"), d] }, params[:departure_date]), prompt: "--- Select a date ---" %>
+            <%= form.submit "Search", class: "submit-btn" %>
+        <% end %>
+    </div>
+
+    <% if @flights %>
+        <% if @flights.any? %>
+            <div class="flights-container">
+                <h2>Avaliable Flights</h2>
+                <%= form_with url: new_booking_path, method: :get do |form| %> 
+                    <%# if @flight_selection_error %>
+                        <%# <div class="error-message">Please select a flight.</div> %>
+                    <%# end %>
+                    <%= form.hidden_field :passengers, value: params[:passengers] %>
+                    <%= form.collection_radio_buttons :flight_id, @flights, :id, :id do |b| %>
+                        <label class="flight-option">
+                            <div class="flight-details"> 
+                                <h1><%= b.object.departure_airport.code %> <i class="fa-solid fa-plane"></i> <%= b.object.arrival_airport.code %></h1>
+                                <span><i class="fa-solid fa-plane-departure"></i> <%= b.object.start_datetime.strftime("%B %d, %Y") %> - <%= b.object.start_datetime.strftime("%I:%M %p") %></span>
+                                <span><i class="fa-solid fa-clock"></i> <%= b.object.duration / 60 %> hours <%= b.object.duration % 60 %> minutes</span>
+                            </div>
+                            <%= b.radio_button %>
+                        </label>
+                    <% end %>
+                    <%= form.submit "Select Flight", class: "submit-btn flight-submit" %>
+                <% end %>
+            </div>
+        <% else %>
+            <p>No flights for this route on specified day</p>
+        <% end %>
+    <% end %>
+</div>

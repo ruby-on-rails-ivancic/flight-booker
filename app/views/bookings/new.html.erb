@@ -1,0 +1,43 @@
+<div class="container">
+
+    <h1> New Booking </h1>
+
+    <div class="flights-container new"> 
+        <div class="flight-title">
+            <h1>Your Flight</h1>
+            <h2><%= @flight.departure_airport.code %> <i class="fa-solid fa-plane"></i> <%= @flight.arrival_airport.code %></h2>
+        </div>
+        <div class="flight-info">
+            <span><%= @flight.start_datetime.strftime("%B %d, %Y") %> - <%= @flight.start_datetime.strftime("%I:%M %p") %> <i class="fa-solid fa-plane-departure"></i></span>
+            <span><%= @flight.duration / 60 %> hours <%= @flight.duration % 60 %> minutes <i class="fa-solid fa-clock"></i></span>
+            <span>Passengers: <%= @booking.passengers.size %></span>
+        </div>
+    </div>
+
+    <div class="flights-container">
+        <%= form_with model: @booking, url: bookings_path do |f| %>
+            <%= f.hidden_field :flight_id, value: @booking.flight_id %>
+            <% @booking.passengers.each_with_index do |p, i| %>
+                <fieldset>
+                    <legend>Passenger <%= i + 1 %></legend>
+                    <%= f.fields_for :passengers, p do |booking_passenger_form|%>
+                        <div class="passenger-fields">
+                            <%= booking_passenger_form.label :name, "Name:"%>
+                            <%= booking_passenger_form.text_field :name %>
+                            <% p.errors.full_messages_for(:name).each do |msg| %>
+                                <span class="field-error"><%= msg %></span>
+                            <% end %>
+                            <%= booking_passenger_form.label :email, "Email:"%>
+                            <%= booking_passenger_form.text_field :email %>
+                            <% p.errors.full_messages_for(:email).each do |msg| %>
+                                <span class="field-error"><%= msg %></span>
+                            <% end %>
+                        </div>
+                    <% end %>
+                </fieldset>
+            <% end %>
+            <%= f.submit "Submit", class: "submit-btn"%>
+        <% end %>
+    </div>
+</div>
+

@@ -1,0 +1,44 @@
+.new {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.flight-title {
+    font-size: 1.6rem;
+}
+
+.flight-title h2 {
+    font-weight: 300;
+}
+
+.flight-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+fieldset {
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.field-error {
+    color: red;
+  }
+
+.passenger-fields {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    gap: 5px;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+  
