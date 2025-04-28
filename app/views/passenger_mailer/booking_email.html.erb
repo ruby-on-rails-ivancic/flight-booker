@@ -1,0 +1,16 @@
+<h1>Hello <%= @passenger.name %>!</h1>
+
+<p>Thank you for booking your flight with us.</p>
+
+<p>Here are your flight details:</p>
+<ul>
+  <li><strong>From:</strong> <%= @flight.departure_airport.code %></li>
+  <li><strong>To:</strong> <%= @flight.arrival_airport.code %></li>
+  <li><strong>Departure Time:</strong> <%= @flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %></li>
+  <li><strong>Flight Duration:</strong> <%= @flight.duration / 60 %>h <%= @flight.duration % 60 %>m</li>
+</ul>
+
+<p>We look forward to flying with you!</p>
+
+<p>Safe travels,</p>
+<p>Your Flight Booker Team</p>

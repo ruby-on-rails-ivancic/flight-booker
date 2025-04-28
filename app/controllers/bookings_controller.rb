@@ -11,6 +11,9 @@ class BookingsController < ApplicationController
     @booking = Booking.new(booking_params)
     @flight = @booking.flight
     if @booking.save
+      @booking.passengers.each do |passenger|
+        PassengerMailer.booking_email(passenger, @booking).deliver_now
+      end
       redirect_to booking_path(@booking), notice: "Booking created!"
     else 
       render :new, status: :unprocessable_entity, notice: 'Error creating booking.'

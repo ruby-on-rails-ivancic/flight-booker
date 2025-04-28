@@ -1,0 +1,15 @@
+Hello <%= @passenger.name %>!
+
+Thank you for booking your flight with us.
+
+Here are your flight details:
+
+From:<%= @flight.departure_airport.code %>
+To: <%= @flight.arrival_airport.code %>
+Departure Time: <%= @flight.start_datetime.strftime("%B %d, %Y at %I:%M %p") %>
+Flight Duration: <%= @flight.duration / 60 %>h <%= @flight.duration % 60 %>m
+
+
+We look forward to flying with you!
+
+Safe travels, your flight team
